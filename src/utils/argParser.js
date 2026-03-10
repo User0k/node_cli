@@ -5,8 +5,14 @@ export function parseArgs(args) {
     const arg = args[i];
     if (arg.startsWith("--")) {
       const key = arg.substring(2);
-      const value = args[i + 1];
-      options[key] = value;
+
+      if (key === "save") {
+        options[key] = true;
+      } else {
+        const value = args[i + 1];
+        options[key] = value;
+      }
+
       i++;
     } else {
       continue;

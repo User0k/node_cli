@@ -1,4 +1,4 @@
-import path from "path";
+import path from "node:path";
 
 export function resolvePath(filePath, currentWorkingDirectory) {
   if (path.isAbsolute(filePath)) {

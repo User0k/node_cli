@@ -1,5 +1,7 @@
 import { up, cd, ls } from "./navigation.js";
 import { count } from "./commands/count.js";
+import { hash } from "./commands/hash.js";
+import { hashCompare } from "./commands/hashCompare.js";
 
 export async function handleCommand(currentDir, input) {
   const trimmedInput = input.trim();
@@ -31,6 +33,12 @@ export async function handleCommand(currentDir, input) {
 
       case "count":
         return await count(currentDir, args);
+
+      case "hash":
+        return await hash(currentDir, args);
+
+      case "hash-compare":
+        return await hashCompare(currentDir, args);
 
       default:
         console.log("Invalid input");
