@@ -1,6 +1,6 @@
 import { createInterface as readline } from "readline/promises";
 import { homedir } from "os";
-import { up, cd, ls } from "./navigation.js";
+import { handleCommand } from "./repl.js";
 
 let currentDir = homedir();
 
@@ -15,39 +15,10 @@ function init() {
   });
 
   rl.on("line", async (input) => {
-    const trimmedInput = input.trim();
-
-    if (!trimmedInput) {
-      rl.prompt();
-      return;
-    }
-
-    const parts = trimmedInput.split(/\s+/);
-    const cmd = parts[0].toLowerCase();
-    const args = parts.slice(1);
-
-    if (cmd === ".exit") {
-      rl.close();
-      process.exit(0);
-    }
-
     try {
-      switch (cmd) {
-        case "up":
-          currentDir = await up(currentDir);
-          break;
-
-        case "cd":
-          currentDir = await cd(currentDir, args[0]);
-          break;
-
-        case "ls":
-          await ls(currentDir);
-          break;
-
-        default:
-          console.log("Unknown command");
-      }
+      const newDir = await handleCommand(currentDir, input);
+      currentDir = newDir;
+      console.log(`You are currently in ${currentDir}`);
     } catch (error) {
       console.log("Operation failed");
     }
