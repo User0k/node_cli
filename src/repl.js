@@ -2,6 +2,8 @@ import { up, cd, ls } from "./navigation.js";
 import { count } from "./commands/count.js";
 import { hash } from "./commands/hash.js";
 import { hashCompare } from "./commands/hashCompare.js";
+import { csvToJson } from "./commands/csvToJson.js";
+import { jsonToCsv } from "./commands/jsonToCsv.js";
 
 export async function handleCommand(currentDir, input) {
   const trimmedInput = input.trim();
@@ -39,6 +41,12 @@ export async function handleCommand(currentDir, input) {
 
       case "hash-compare":
         return await hashCompare(currentDir, args);
+
+      case "csv-to-json":
+        return await csvToJson(currentDir, args);
+
+      case "json-to-csv":
+        return await jsonToCsv(currentDir, args);
 
       default:
         console.log("Invalid input");
