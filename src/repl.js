@@ -4,6 +4,8 @@ import { hash } from "./commands/hash.js";
 import { hashCompare } from "./commands/hashCompare.js";
 import { csvToJson } from "./commands/csvToJson.js";
 import { jsonToCsv } from "./commands/jsonToCsv.js";
+import { encrypt } from "./commands/encrypt.js";
+import { decrypt } from "./commands/decrypt.js";
 
 export async function handleCommand(currentDir, input) {
   const trimmedInput = input.trim();
@@ -47,6 +49,12 @@ export async function handleCommand(currentDir, input) {
 
       case "json-to-csv":
         return await jsonToCsv(currentDir, args);
+
+      case "encrypt":
+        return await encrypt(currentDir, args);
+
+      case "decrypt":
+        return await decrypt(currentDir, args);
 
       default:
         console.log("Invalid input");
