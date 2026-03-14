@@ -6,6 +6,7 @@ import { csvToJson } from "./commands/csvToJson.js";
 import { jsonToCsv } from "./commands/jsonToCsv.js";
 import { encrypt } from "./commands/encrypt.js";
 import { decrypt } from "./commands/decrypt.js";
+import { logStats } from "./commands/logStats.js";
 
 export async function handleCommand(currentDir, input) {
   const trimmedInput = input.trim();
@@ -32,8 +33,7 @@ export async function handleCommand(currentDir, input) {
         return await cd(currentDir, args[0]);
 
       case "ls":
-        await ls(currentDir);
-        return currentDir;
+        return await ls(currentDir);
 
       case "count":
         return await count(currentDir, args);
@@ -55,6 +55,9 @@ export async function handleCommand(currentDir, input) {
 
       case "decrypt":
         return await decrypt(currentDir, args);
+
+      case "log-stats":
+        return await logStats(currentDir, args);
 
       default:
         console.log("Invalid input");
